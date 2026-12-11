@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="QAdmin 后台管理" />
+    <meta name="theme-color" content="#121815" />
+    <title>QAdmin 后台管理</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var raw = JSON.parse(localStorage.getItem('qadmin-vue.prefs') || '{}')
+          var dark = raw.appearance === 'dark' || (raw.appearance !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+          var colors = { celadon: '#1F7A66', sea: '#0F6E8C', copper: '#C46A3A', plum: '#7A4E78' }
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+          document.documentElement.style.setProperty('--qa-primary', colors[raw.primary] || colors.celadon)
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
