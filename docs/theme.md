@@ -4,14 +4,14 @@
 
 ## 颜色
 
-默认主色是青瓷 `#1F7A66`。另外三种：
+默认主色是清泉 `#12B5A0`。另外三种：
 
 | id | 名称 | 色值 |
 | --- | --- | --- |
-| `celadon` | 青瓷 | `#1F7A66` |
-| `sea` | 海青 | `#0F6E8C` |
-| `copper` | 赤铜 | `#C46A3A` |
-| `plum` | 梅紫 | `#7A4E78` |
+| `celadon` | 清泉 | `#12B5A0` |
+| `sea` | 晴空 | `#3B82C4` |
+| `copper` | 暖杏 | `#E08A4F` |
+| `plum` | 藤紫 | `#8B6BB8` |
 
 文档根节点上的 `--qa-primary` 和 `--qa-primary-soft` 给自绘的导航、趋势图和按钮悬停用。Naive 组件看的是 `themeOverrides` 里的 `primaryColor` 及其悬停、按下色。改一个主色时两处都会通过 `applyTheme` 和 `themeOverrides` 更新，但 `index.html` 的内联表要手改。
 
@@ -21,7 +21,7 @@
 
 ![深色运营概览](images/overview-dark.png)
 
-字体：界面用 Instrument Sans，中文回退到苹方、冬青黑体、思源黑体和微软雅黑。登录页标题用思源宋体。字体从 `index.html` 加载；加载失败时使用本机字体，布局不应塌掉。
+字体：界面和登录页标题都用 Instrument Sans，中文回退到苹方、冬青黑体、思源黑体和微软雅黑。字体从 `index.html` 加载；加载失败时使用本机字体，布局不应塌掉。
 
 ## 明暗
 

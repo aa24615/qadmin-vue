@@ -4,6 +4,8 @@
 
 ## 未发布
 
+- 文档界面图换成当前的浅色清新主题，并补上对应的深色运营概览。
+
 ## 0.1.0
 
 - 推送到 GitHub 的 main 会自动构建并发布到 GitHub Pages。打上 `v*` 标签会创建 GitHub Release。演示站是 https://aa24615.github.io/qadmin-vue/ 。
