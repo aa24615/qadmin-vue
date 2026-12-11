@@ -7,7 +7,7 @@ qadmin-vue/
 ├── src/
 │   ├── api/              接口类型、演示实现、HTTP 实现
 │   ├── components/       与业务无关的小组件
-│   ├── core/             权限码、模块表、主题、格式化
+│   ├── core/             权限码、模块表、主题、语言、格式化
 │   ├── directives/       v-can
 │   ├── layouts/          登录后的框架壳
 │   ├── pages/            路由页面
@@ -31,6 +31,7 @@ qadmin-vue/
 | 加一个权限码 | `src/core/permission.ts`，并让演示数据和真实接口一起返回它。见 [权限](permission.md) |
 | 改接口字段 | `src/api/types.ts`，然后同时改 `src/api/demo.ts` 和 `src/api/http.ts` |
 | 改颜色、导航、页签默认值 | `src/stores/preference.ts` 和 `src/core/theme.ts`。主色还要同步 `index.html` |
+| 改壳层或登录页的中英文 | `src/core/i18n.ts`。中文菜单名要和模块 `title` 一致 |
 | 改登录后的外框 | `src/layouts/` |
 | 改表格里的日期、数字、CSV | `src/core/format.ts`、`src/core/csv.ts` |
 

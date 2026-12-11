@@ -1,7 +1,9 @@
 import { createRouter, createWebHistory, isNavigationFailure } from 'vue-router'
+import { formatDocumentTitle } from '@/core/i18n'
 import { hasPermission } from '@/core/permission'
 import { landingPath, moduleByPath, protectedPaths } from '@/core/modules'
 import { useMenuStore } from '@/stores/menu'
+import { usePreferenceStore } from '@/stores/preference'
 import { useSessionStore } from '@/stores/session'
 import { useTabStore } from '@/stores/tabs'
 import { accessReady, resetAccess, setupAccess } from './access'
@@ -64,7 +66,7 @@ router.beforeEach(async (to) => {
 router.afterEach((to, _from, failure) => {
   if (isNavigationFailure(failure)) return
   const title = typeof to.meta.title === 'string' ? to.meta.title : ''
-  document.title = title ? `${title} · QAdmin` : 'QAdmin'
+  document.title = formatDocumentTitle(usePreferenceStore().locale, to)
   if (to.meta.hideInTab || to.name === 'login' || to.name === 'root' || !to.name) return
   if (!to.matched.some((record) => record.name === 'root')) return
   useTabStore().open({

@@ -32,12 +32,15 @@ QAdmin 里的状态按「谁拥有它、刷新后还在不在」分开，不放�
 | `collapsed` | 布尔 | `false` |
 | `showTabs` | 布尔 | `true` |
 | `compact` | 布尔 | `false` |
+| `locale` | `zh-CN`、`en-US` | `zh-CN` |
 
-任何字段变化都会整份写回 `localStorage`，并调用 `applyTheme`。`isDark` 和 `hex` 是计算出来的，不单独存储。
+任何字段变化都会整份写回 `localStorage`，并调用 `applyTheme`。`locale` 还会写到 `html` 的 `lang`。`isDark` 和 `hex` 是计算出来的，不单独存储。
 
-`index.html` 在 Vue 启动前读同一份 JSON，只使用 `appearance` 和 `primary`。这两个文件对主题色的十六进制值必须一致，否则会先闪脚本里的颜色，再变成 store 里的颜色。对照表在 `src/core/theme.ts` 的 `primaryPresets`。
+`index.html` 在 Vue 启动前读同一份 JSON，使用 `appearance`、`primary` 和 `locale`。主题色的十六进制值必须和 `src/core/theme.ts` 的 `primaryPresets` 一致，否则会先闪脚本里的颜色，再变成 store 里的颜色。`locale` 只接受 `zh-CN` 和 `en-US`，别的值会当成 `zh-CN`。启动脚本据此设置 `html` 的 `lang`，避免第一屏语言和随后的界面不一致。
 
-偏好不随退出登录清除。换一个账号仍沿用这台浏览器的导航和颜色。
+`locale` 决定登录页和外框的文案，也决定 Naive UI 的界面语言和日期语言。业务页面里写死的标题、字段和提示不跟着变。文案表在 `src/core/i18n.ts`。
+
+偏好不随退出登录清除。换一个账号仍沿用这台浏览器的导航、颜色和语言。
 
 ## 页签 `useTabStore`
 

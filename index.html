@@ -18,8 +18,11 @@
           var colors = { celadon: '#12B5A0', sea: '#3B82C4', copper: '#E08A4F', plum: '#8B6BB8' }
           document.documentElement.dataset.theme = dark ? 'dark' : 'light'
           document.documentElement.style.setProperty('--qa-primary', colors[raw.primary] || colors.celadon)
+          document.documentElement.lang = raw.locale === 'en-US' ? 'en-US' : 'zh-CN'
+          if (raw.locale === 'en-US') document.title = 'QAdmin'
         } catch (error) {
           document.documentElement.dataset.theme = 'light'
+          document.documentElement.lang = 'zh-CN'
         }
       })()
     </script>

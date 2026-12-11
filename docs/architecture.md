@@ -6,14 +6,14 @@ QAdmin 把「谁在登录」「能打开哪些页面」「页面如何取数」�
 浏览器
   │
   ├─ main.ts          安装 Pinia、路由、v-can，并创建偏好 store（立刻套用主题）
-  ├─ App.vue          Naive UI 的配置、对话框、消息和加载条
+  ├─ App.vue          Naive UI 的配置、对话框、消息和加载条。语言随偏好在中文和英文之间切换
   ├─ RootView.vue     会话未恢复前显示开场；路由出口始终挂载，保证守卫会运行
   │
   ├─ router/index.ts  常驻路由只有登录页和后台壳。守卫里恢复会话并注册业务路由
   ├─ core/modules.ts  业务路由的唯一清单
   │
   ├─ stores/session   内存中的当前会话
-  ├─ stores/preference 外观和导航，写入 localStorage
+  ├─ stores/preference 外观、导航和界面语言，写入 localStorage
   ├─ stores/tabs      打开过的页签，只活在内存里
   │
   └─ api/index.ts     demoMode ? createDemoApi() : createHttpApi()
@@ -23,7 +23,7 @@ QAdmin 把「谁在登录」「能打开哪些页面」「页面如何取数」�
 
 ## 启动顺序
 
-1. `index.html` 里的小脚本读取 `qadmin-vue.prefs`，在 Vue 启动前设置 `data-theme` 和 `--qa-primary`，避免整页先闪一下默认色。
+1. `index.html` 里的小脚本读取 `qadmin-vue.prefs`，在 Vue 启动前设置 `data-theme`、`--qa-primary` 和 `html lang`，避免整页先闪一下默认色或默认语言。
 2. `main.ts` 安装插件。`usePreferenceStore()` 会立刻把偏好写回文档根节点，并开始监听系统明暗。
 3. 根组件挂上 `router-view`。第一次导航进入守卫。
 4. 守卫调用 `session.restore()`。演示模式从本地会话键读出用户；HTTP 模式请求 `GET /auth/session`。
@@ -50,7 +50,7 @@ QAdmin 把「谁在登录」「能打开哪些页面」「页面如何取数」�
 `layouts/AdminLayout.vue` 是登录后的外框：
 
 - `SideNav` 在双轨和侧栏模式下渲染菜单。窄屏下侧栏隐藏，改由抽屉打开同一套菜单。
-- `TopBar` 放面包屑、顶栏模式的链接、搜索、明暗切换和账号菜单。
+- `TopBar` 放面包屑、顶栏模式的链接、搜索、语言、明暗切换和账号菜单。
 - `TabBar` 在偏好允许时显示页签。
 - `CommandPalette` 响应 `Ctrl/⌘ + K`。
 - 内容区自己滚动，切换路由时回到顶部。

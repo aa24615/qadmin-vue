@@ -26,9 +26,10 @@ npm run build
 
 1. 在 `src/pages/` 下新建单文件组件，`defineOptions({ name: 'reports' })`。`name` 必须和模块表里的 `name` 一致，页签刷新和 `keep-alive` 都靠它。
 2. 在 `src/core/modules.ts` 的 `modules` 数组增加一项：`path`、`name`、`title`、`description`、`group`、`icon`、`component`。
-3. 图标名必须是 `src/core/icons.ts` 的 `IconName`。没有合适图标时先在那里增加一个，再在模块表里使用。
-4. 不写 `permission` 时，所有已登录用户都能看到。
-5. 用运营账号和访客账号各打开一次，确认菜单、搜索和直接输入地址的结果一致。
+3. 在 `src/core/i18n.ts` 的 `nav.modules` 用同一个 `name` 写中文和英文。中文与 `title` 相同，英文给导航、页签和搜索显示。漏写时 `src/core/i18n.test.ts` 会失败。
+4. 图标名必须是 `src/core/icons.ts` 的 `IconName`。没有合适图标时先在那里增加一个，再在模块表里使用。
+5. 不写 `permission` 时，所有已登录用户都能看到。
+6. 用运营账号和访客账号各打开一次，确认菜单、搜索和直接输入地址的结果一致。中英文都看一眼壳层标题。
 
 完整字段说明见 [路由与菜单](routing.md)。
 

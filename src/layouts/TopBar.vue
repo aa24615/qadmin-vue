@@ -4,8 +4,10 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api } from '@/api'
 import AppIcon from '@/components/AppIcon.vue'
+import LocaleSwitch from '@/components/LocaleSwitch.vue'
 import UserAvatar from '@/components/UserAvatar.vue'
-import { groupMeta, moduleByPath, visibleModules } from '@/core/modules'
+import { copies, moduleTitle, resolveTitle } from '@/core/i18n'
+import { moduleByPath, visibleModules } from '@/core/modules'
 import { leaveWorkspace } from '@/router'
 import { useMenuStore } from '@/stores/menu'
 import { usePreferenceStore } from '@/stores/preference'
@@ -19,16 +21,23 @@ const preference = usePreferenceStore()
 const session = useSessionStore()
 const menu = useMenuStore()
 const tabs = useTabStore()
+const copy = computed(() => copies[preference.locale])
 const shortcut = computed(() => (navigator.userAgent.includes('Mac') ? '⌘K' : 'Ctrl K'))
 const current = computed(() => moduleByPath(route.path))
+const heading = computed(() => {
+  if (current.value) return moduleTitle(preference.locale, current.value.name)
+  const name = typeof route.name === 'string' ? route.name : ''
+  const fallback = typeof route.meta.title === 'string' ? route.meta.title : 'QAdmin'
+  return resolveTitle(preference.locale, name, fallback)
+})
 const links = computed(() => visibleModules(session.permissions, menu.hidden))
 const unread = ref(0)
 const fullscreen = ref(Boolean(document.fullscreenElement))
-const options = [
-  { label: '个人中心', key: 'profile' },
-  { label: '界面偏好', key: 'preferences' },
-  { label: '退出登录', key: 'logout' },
-]
+const options = computed(() => [
+  { label: copy.value.shell.profile, key: 'profile' },
+  { label: copy.value.shell.preferences, key: 'preferences' },
+  { label: copy.value.shell.logout, key: 'logout' },
+])
 
 async function refreshUnread() {
   try {
@@ -64,52 +73,53 @@ watch(() => route.path, refreshUnread)
 
 <template>
   <header class="qa-topbar">
-    <button class="qa-icon-btn qa-only-mobile" type="button" aria-label="打开菜单" @click="emit('menu')">
+    <button class="qa-icon-btn qa-only-mobile" type="button" :aria-label="copy.shell.openMenu" @click="emit('menu')">
       <AppIcon name="menu" />
     </button>
     <button
       v-if="preference.nav !== 'top'"
       class="qa-icon-btn"
       type="button"
-      :aria-label="preference.collapsed ? '展开导航' : '收起导航'"
+      :aria-label="preference.collapsed ? copy.shell.expandNav : copy.shell.collapseNav"
       @click="preference.collapsed = !preference.collapsed"
     >
       {{ preference.collapsed ? '›' : '‹' }}
     </button>
     <div class="qa-crumb">
-      <span v-if="current">{{ groupMeta[current.group].label }} /</span>
-      <b>{{ current?.title || route.meta.title || 'QAdmin' }}</b>
+      <span v-if="current">{{ copy.nav.groups[current.group].label }} /</span>
+      <b>{{ heading }}</b>
     </div>
     <nav v-if="preference.nav === 'top'" class="qa-top-links">
-      <router-link v-for="item in links" :key="item.path" :to="item.path">{{ item.title }}</router-link>
+      <router-link v-for="item in links" :key="item.path" :to="item.path">{{ moduleTitle(preference.locale, item.name) }}</router-link>
     </nav>
     <button class="qa-search" type="button" @click="emit('search')">
       <AppIcon name="search" :size="16" />
-      <span>搜索功能</span>
+      <span>{{ copy.shell.search }}</span>
       <kbd>{{ shortcut }}</kbd>
     </button>
-    <button class="qa-icon-btn" type="button" aria-label="刷新当前页" @click="tabs.refresh(String(route.name))">
+    <button class="qa-icon-btn" type="button" :aria-label="copy.shell.refreshPage" @click="tabs.refresh(String(route.name))">
       <AppIcon name="refresh" />
     </button>
-    <button class="qa-icon-btn" type="button" aria-label="切换全屏" @click="toggleFullscreen">
+    <button class="qa-icon-btn" type="button" :aria-label="copy.shell.fullscreen" @click="toggleFullscreen">
       <AppIcon :name="fullscreen ? 'contract' : 'expand'" />
     </button>
-    <button class="qa-icon-btn" type="button" aria-label="锁屏" @click="preference.locked = true">
+    <button class="qa-icon-btn" type="button" :aria-label="copy.shell.lock" @click="preference.locked = true">
       <AppIcon name="lock" />
     </button>
-    <button class="qa-icon-btn" type="button" aria-label="打开消息" @click="router.push('/inbox')">
+    <button class="qa-icon-btn" type="button" :aria-label="copy.shell.openInbox" @click="router.push('/inbox')">
       <AppIcon name="mail" />
       <i v-if="unread" class="qa-dot">{{ unread > 9 ? '9+' : unread }}</i>
     </button>
-    <button class="qa-icon-btn" type="button" aria-label="界面设置" @click="preference.drawerOpen = true">
+    <button class="qa-icon-btn" type="button" :aria-label="copy.shell.settings" @click="preference.drawerOpen = true">
       <AppIcon name="settings" />
     </button>
-    <button class="qa-icon-btn" type="button" aria-label="切换明暗" @click="preference.toggleTheme()">
+    <LocaleSwitch />
+    <button class="qa-icon-btn" type="button" :aria-label="copy.shell.theme" @click="preference.toggleTheme()">
       <AppIcon :name="preference.isDark ? 'sun' : 'moon'" />
     </button>
     <n-dropdown trigger="click" :options="options" @select="onUser">
       <button class="qa-user" type="button">
-        <UserAvatar :name="session.current?.user.name || '用'" />
+        <UserAvatar :name="session.current?.user.name || copy.shell.userInitial" />
         <span>
           <strong>{{ session.current?.user.name }}</strong>
           <small>{{ session.current?.role.name }}</small>
