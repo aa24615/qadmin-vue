@@ -1,36 +1,65 @@
 <script setup lang="ts">
 import { NDropdown } from 'naive-ui'
-import { computed } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { api } from '@/api'
 import AppIcon from '@/components/AppIcon.vue'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { groupMeta, moduleByPath, visibleModules } from '@/core/modules'
 import { leaveWorkspace } from '@/router'
+import { useMenuStore } from '@/stores/menu'
 import { usePreferenceStore } from '@/stores/preference'
 import { useSessionStore } from '@/stores/session'
+import { useTabStore } from '@/stores/tabs'
 
 const emit = defineEmits<{ search: []; menu: [] }>()
 const route = useRoute()
 const router = useRouter()
 const preference = usePreferenceStore()
 const session = useSessionStore()
+const menu = useMenuStore()
+const tabs = useTabStore()
 const shortcut = computed(() => (navigator.userAgent.includes('Mac') ? '⌘K' : 'Ctrl K'))
 const current = computed(() => moduleByPath(route.path))
-const links = computed(() => visibleModules(session.permissions))
+const links = computed(() => visibleModules(session.permissions, menu.hidden))
+const unread = ref(0)
+const fullscreen = ref(Boolean(document.fullscreenElement))
 const options = [
+  { label: '个人中心', key: 'profile' },
   { label: '界面偏好', key: 'preferences' },
   { label: '退出登录', key: 'logout' },
 ]
 
+async function refreshUnread() {
+  try {
+    unread.value = (await api.listInbox()).filter((item) => !item.read).length
+  } catch {
+    unread.value = 0
+  }
+}
+
+function toggleFullscreen() {
+  if (document.fullscreenElement) void document.exitFullscreen()
+  else void document.documentElement.requestFullscreen()
+  fullscreen.value = !document.fullscreenElement
+}
+
 async function onUser(key: string | number) {
+  if (key === 'profile') {
+    await router.push('/account/profile')
+    return
+  }
   if (key === 'preferences') {
-    await router.push('/account/preferences')
+    preference.drawerOpen = true
     return
   }
   await session.logout()
   leaveWorkspace()
   await router.replace('/login')
 }
+
+onMounted(refreshUnread)
+watch(() => route.path, refreshUnread)
 </script>
 
 <template>
@@ -58,6 +87,22 @@ async function onUser(key: string | number) {
       <AppIcon name="search" :size="16" />
       <span>搜索功能</span>
       <kbd>{{ shortcut }}</kbd>
+    </button>
+    <button class="qa-icon-btn" type="button" aria-label="刷新当前页" @click="tabs.refresh(String(route.name))">
+      <AppIcon name="refresh" />
+    </button>
+    <button class="qa-icon-btn" type="button" aria-label="切换全屏" @click="toggleFullscreen">
+      <AppIcon :name="fullscreen ? 'contract' : 'expand'" />
+    </button>
+    <button class="qa-icon-btn" type="button" aria-label="锁屏" @click="preference.locked = true">
+      <AppIcon name="lock" />
+    </button>
+    <button class="qa-icon-btn" type="button" aria-label="打开消息" @click="router.push('/inbox')">
+      <AppIcon name="mail" />
+      <i v-if="unread" class="qa-dot">{{ unread > 9 ? '9+' : unread }}</i>
+    </button>
+    <button class="qa-icon-btn" type="button" aria-label="界面设置" @click="preference.drawerOpen = true">
+      <AppIcon name="settings" />
     </button>
     <button class="qa-icon-btn" type="button" aria-label="切换明暗" @click="preference.toggleTheme()">
       <AppIcon :name="preference.isDark ? 'sun' : 'moon'" />

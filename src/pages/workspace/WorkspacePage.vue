@@ -5,6 +5,7 @@ import AppIcon from '@/components/AppIcon.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import { visibleModules } from '@/core/modules'
 import { readTodos, writeTodos, type TodoItem } from '@/core/todos'
+import { useMenuStore } from '@/stores/menu'
 import { useSessionStore } from '@/stores/session'
 
 defineOptions({ name: 'workspace' })
@@ -13,7 +14,8 @@ const session = useSessionStore()
 const userId = computed(() => session.current?.user.id ?? '')
 const draft = ref('')
 const items = ref<TodoItem[]>([])
-const links = computed(() => visibleModules(session.permissions).filter((item) => item.path !== '/workspace'))
+const menu = useMenuStore()
+const links = computed(() => visibleModules(session.permissions, menu.hidden).filter((item) => item.path !== '/workspace'))
 
 watch(userId, (id) => {
   items.value = id ? readTodos(id) : []

@@ -1,4 +1,5 @@
 import { allPermissions, hasPermission, normalizePermissions, permissions, type Permission } from '@/core/permission'
+import { protectedPaths } from '@/core/modules'
 import { memoryStorage, readJson, type StoragePort } from '@/core/storage'
 import { catalogApi } from './catalog'
 import { recordsApi } from './records'
@@ -28,7 +29,7 @@ export function createDemoApi(storage: StoragePort = memoryStorage(), clock: () 
       return fresh
     }
     const keys = ['customers', 'tickets', 'notices', 'departments', 'dicts', 'settings', 'files', 'inbox'] as const
-    let changed = saved.version !== 2 || !saved.bundles
+    let changed = saved.version !== 2 || !saved.bundles || !Array.isArray(saved.hiddenPaths)
     const data: DemoDatabase = { ...fresh, version: 2, users: saved.users, roles: saved.roles, activities: saved.activities }
     for (const key of keys) {
       const value = saved[key]
@@ -37,6 +38,7 @@ export function createDemoApi(storage: StoragePort = memoryStorage(), clock: () 
     }
     const freshBundles = fresh.bundles
     const savedBundles = saved.bundles ?? {}
+    data.hiddenPaths = Array.isArray(saved.hiddenPaths) ? saved.hiddenPaths : []
     data.bundles = { ...freshBundles }
     for (const key of Object.keys(freshBundles)) {
       if (Array.isArray(savedBundles[key])) data.bundles[key] = savedBundles[key]
@@ -230,6 +232,38 @@ export function createDemoApi(storage: StoragePort = memoryStorage(), clock: () 
       const data = readDatabase()
       authorize(data, permissions.auditRead)
       return data.activities
+    },
+    async listHiddenMenus() {
+      const data = readDatabase()
+      authorize(data)
+      return data.hiddenPaths
+    },
+    async setMenuVisible(path, visible) {
+      const data = readDatabase()
+      const session = authorize(data, permissions.menusRead)
+      if (protectedPaths.includes(path)) throw new ApiError('这个入口需要保留。', 403)
+      const next = new Set(data.hiddenPaths)
+      if (visible) next.delete(path)
+      else next.add(path)
+      data.hiddenPaths = [...next]
+      commit(data, { actor: session.user.username, area: 'settings', detail: `${visible ? '显示' : '隐藏'}了菜单 ${path}`, result: 'success' })
+      return data.hiddenPaths
+    },
+    async updateProfile(input) {
+      const data = readDatabase()
+      const session = authorize(data)
+      const user = data.users.find((item) => item.id === session.user.id)
+      if (!user) throw new ApiError('当前账号已不存在。', 404)
+      const name = input.name.trim()
+      const email = input.email.trim()
+      if (!name || name.length > 32) throw new ApiError('姓名须为 1–32 个字符。', 422)
+      if (email.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ApiError('请输入有效邮箱。', 422)
+      user.name = name
+      user.email = email
+      commit(data, { actor: user.username, area: 'users', detail: `更新了自己的资料 ${name}`, result: 'success' })
+      const next = sessionFor(data, user.id)
+      if (!next) throw new ApiError('登录已失效，请重新登录。', 401)
+      return next
     },
     ...catalogApi({ readDatabase, authorize, commit, touch: persist, newId, clock }),
     ...recordsApi({ readDatabase, authorize, commit, newId }),

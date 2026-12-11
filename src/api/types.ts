@@ -233,6 +233,9 @@ export interface AdminApi {
   listInbox(signal?: AbortSignal): Promise<InboxMessage[]>
   markInbox(id: string): Promise<void>
   markAllInbox(): Promise<void>
+  listHiddenMenus(signal?: AbortSignal): Promise<string[]>
+  setMenuVisible(path: string, visible: boolean): Promise<string[]>
+  updateProfile(input: { name: string; email: string }): Promise<Session>
   listRecords(resource: string, signal?: AbortSignal): Promise<RecordRow[]>
   saveRecord(resource: string, input: Record<string, string | number>, id?: string): Promise<RecordRow>
   deleteRecord(resource: string, id: string): Promise<void>

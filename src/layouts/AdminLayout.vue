@@ -3,14 +3,18 @@ import { NDrawer, NDrawerContent } from 'naive-ui'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CommandPalette from './CommandPalette.vue'
+import LockScreen from './LockScreen.vue'
+import PreferenceDrawer from './PreferenceDrawer.vue'
 import SideNav from './SideNav.vue'
 import TabBar from './TabBar.vue'
 import TopBar from './TopBar.vue'
 import { usePreferenceStore } from '@/stores/preference'
+import { useSessionStore } from '@/stores/session'
 import { useTabStore } from '@/stores/tabs'
 
 const route = useRoute()
 const preference = usePreferenceStore()
+const session = useSessionStore()
 const tabs = useTabStore()
 const palette = ref(false)
 const mobileOpen = ref(false)
@@ -40,6 +44,9 @@ watch(() => route.path, () => {
       <TopBar @search="palette = true" @menu="mobileOpen = true" />
       <TabBar v-if="preference.showTabs" />
       <div ref="scroller" class="qa-content">
+        <div v-if="preference.watermark" class="qa-watermark" aria-hidden="true">
+          <span v-for="n in 24" :key="n">{{ session.current?.user.name }} · QAdmin</span>
+        </div>
         <router-view v-slot="{ Component }">
           <keep-alive :include="tabs.cached">
             <component :is="Component" :key="String(route.name)" />
@@ -48,8 +55,10 @@ watch(() => route.path, () => {
       </div>
     </div>
     <CommandPalette v-model:show="palette" />
+    <PreferenceDrawer />
+    <LockScreen v-if="preference.locked" />
     <n-drawer v-model:show="mobileOpen" placement="left" :width="300">
-      <n-drawer-content :native-scrollbar="false" body-content-style="padding: 0; background: #121815;">
+      <n-drawer-content :native-scrollbar="false" body-content-style="padding: 0;">
         <div class="qa-mobile-nav">
           <SideNav force-classic @navigate="mobileOpen = false" />
         </div>

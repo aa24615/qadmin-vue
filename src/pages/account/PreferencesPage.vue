@@ -71,6 +71,10 @@ function resetDemo() {
         <span>紧凑表格<small class="qa-muted" style="display: block;">用户、角色和日志使用更小的行高。</small></span>
         <n-switch v-model:value="preference.compact" />
       </div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0;">
+        <span>内容水印<small class="qa-muted" style="display: block;">用当前姓名铺在页面上，不挡住点击。</small></span>
+        <n-switch v-model:value="preference.watermark" />
+      </div>
     </article>
     <article v-if="demoMode" class="qa-card qa-card-pad">
       <h2 class="qa-section-title">演示数据</h2>

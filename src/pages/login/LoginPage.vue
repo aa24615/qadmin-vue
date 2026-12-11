@@ -57,7 +57,7 @@ async function submit() {
           <li><strong>先在本地把流程走通</strong><span>演示数据留在这台浏览器，接口准备好后再切换。</span></li>
         </ul>
       </div>
-      <small style="color: var(--qa-ink-muted);">版本 {{ version }}</small>
+      <small class="qa-muted">版本 {{ version }}</small>
     </section>
     <section class="qa-login-form">
       <div class="qa-login-card">

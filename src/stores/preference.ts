@@ -11,6 +11,7 @@ interface PreferenceState {
   collapsed: boolean
   showTabs: boolean
   compact: boolean
+  watermark: boolean
 }
 
 const defaults: PreferenceState = {
@@ -20,6 +21,7 @@ const defaults: PreferenceState = {
   collapsed: false,
   showTabs: true,
   compact: false,
+  watermark: false,
 }
 
 function load(): PreferenceState {
@@ -39,6 +41,9 @@ export const usePreferenceStore = defineStore('preference', () => {
   const collapsed = ref(saved.collapsed)
   const showTabs = ref(saved.showTabs)
   const compact = ref(saved.compact)
+  const watermark = ref(saved.watermark)
+  const locked = ref(false)
+  const drawerOpen = ref(false)
   const systemDark = ref(typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches)
   const isDark = computed(() => appearance.value === 'dark' || (appearance.value === 'system' && systemDark.value))
   const hex = computed(() => primaryHex(primary.value))
@@ -50,7 +55,7 @@ export const usePreferenceStore = defineStore('preference', () => {
     })
   }
 
-  watch([appearance, primary, nav, collapsed, showTabs, compact, isDark, hex], () => {
+  watch([appearance, primary, nav, collapsed, showTabs, compact, watermark, isDark, hex], () => {
     const state: PreferenceState = {
       appearance: appearance.value,
       primary: primary.value,
@@ -58,6 +63,7 @@ export const usePreferenceStore = defineStore('preference', () => {
       collapsed: collapsed.value,
       showTabs: showTabs.value,
       compact: compact.value,
+      watermark: watermark.value,
     }
     localStorage.setItem(key, JSON.stringify(state))
     applyTheme(isDark.value, hex.value)
@@ -67,5 +73,5 @@ export const usePreferenceStore = defineStore('preference', () => {
     appearance.value = isDark.value ? 'light' : 'dark'
   }
 
-  return { appearance, primary, nav, collapsed, showTabs, compact, isDark, hex, toggleTheme }
+  return { appearance, primary, nav, collapsed, showTabs, compact, watermark, locked, drawerOpen, isDark, hex, toggleTheme }
 })

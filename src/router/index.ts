@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, isNavigationFailure } from 'vue-router'
 import { hasPermission } from '@/core/permission'
-import { landingPath, moduleByPath } from '@/core/modules'
+import { landingPath, moduleByPath, protectedPaths } from '@/core/modules'
+import { useMenuStore } from '@/stores/menu'
 import { useSessionStore } from '@/stores/session'
 import { useTabStore } from '@/stores/tabs'
 import { accessReady, resetAccess, setupAccess } from './access'
@@ -44,6 +45,9 @@ router.beforeEach(async (to) => {
     return { path: '/login', query: to.fullPath === '/' ? {} : { redirect: to.fullPath } }
   }
 
+  const menu = useMenuStore()
+  if (!menu.ready) await menu.load()
+
   if (!accessReady()) {
     setupAccess(router)
     const nextPath = to.path === '/' ? landingPath(session.permissions) : to.path
@@ -51,6 +55,7 @@ router.beforeEach(async (to) => {
   }
 
   if (to.path === '/') return landingPath(session.permissions)
+  if (menu.hidden.includes(to.path) && !protectedPaths.includes(to.path)) return { path: landingPath(session.permissions), replace: true }
   const item = moduleByPath(to.path)
   if (item && !hasPermission(session.permissions, item.permission)) return { path: '/403', replace: true }
   return true
@@ -73,6 +78,7 @@ router.afterEach((to, _from, failure) => {
 export function leaveWorkspace() {
   resetAccess()
   useTabStore().reset()
+  useMenuStore().reset()
 }
 
 export default router

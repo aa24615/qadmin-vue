@@ -197,6 +197,15 @@ export const modules: readonly AdminModule[] = [
     component: () => import('@/pages/system/LoginLogsPage.vue'),
   },
   {
+    path: '/account/profile',
+    name: 'profile',
+    title: '个人中心',
+    description: '修改自己的姓名和邮箱。',
+    group: 'account',
+    icon: 'person',
+    component: () => import('@/pages/account/ProfilePage.vue'),
+  },
+  {
     path: '/account/preferences',
     name: 'preferences',
     title: '界面偏好',
@@ -207,8 +216,11 @@ export const modules: readonly AdminModule[] = [
   },
 ]
 
-export function visibleModules(grants: readonly Permission[]) {
-  return modules.filter((item) => hasPermission(grants, item.permission))
+export const protectedPaths = ['/overview', '/inbox', '/account/profile', '/account/preferences', '/system/menus']
+
+export function visibleModules(grants: readonly Permission[], hidden: readonly string[] = []) {
+  const hiddenSet = new Set(hidden)
+  return modules.filter((item) => hasPermission(grants, item.permission) && (protectedPaths.includes(item.path) || !hiddenSet.has(item.path)))
 }
 
 export function moduleByPath(path: string) {

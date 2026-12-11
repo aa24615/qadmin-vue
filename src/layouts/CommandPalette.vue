@@ -3,17 +3,19 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '@/components/AppIcon.vue'
 import { visibleModules } from '@/core/modules'
+import { useMenuStore } from '@/stores/menu'
 import { useSessionStore } from '@/stores/session'
 
 const show = defineModel<boolean>('show', { required: true })
 const router = useRouter()
 const session = useSessionStore()
+const menu = useMenuStore()
 const keyword = ref('')
 const index = ref(0)
 const inputRef = ref<HTMLInputElement | null>(null)
 const results = computed(() => {
   const query = keyword.value.trim().toLowerCase()
-  return visibleModules(session.permissions).filter((item) => `${item.title} ${item.description} ${item.path}`.toLowerCase().includes(query))
+  return visibleModules(session.permissions, menu.hidden).filter((item) => `${item.title} ${item.description} ${item.path}`.toLowerCase().includes(query))
 })
 
 watch(results, (list) => {

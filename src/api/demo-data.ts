@@ -37,6 +37,7 @@ export interface DemoDatabase {
   files: FileRecord[]
   inbox: InboxMessage[]
   bundles: Record<string, RecordRow[]>
+  hiddenPaths: string[]
 }
 
 export function seedDatabase(now: Date): DemoDatabase {
@@ -135,6 +136,7 @@ export function seedDatabase(now: Date): DemoDatabase {
       { id: 'i-5', userId: 'u-viewer', title: '欢迎使用工作台', body: '待办只保存在这台浏览器，换一台就看不到。', read: false, at: ago(2) },
     ],
     bundles: seedBundles(),
+    hiddenPaths: [],
   }
 }
 

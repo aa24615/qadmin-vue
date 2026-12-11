@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="QAdmin 后台管理" />
-    <meta name="theme-color" content="#121815" />
+    <meta name="theme-color" content="#f4f8f7" />
     <title>QAdmin 后台管理</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +15,7 @@
         try {
           var raw = JSON.parse(localStorage.getItem('qadmin-vue.prefs') || '{}')
           var dark = raw.appearance === 'dark' || (raw.appearance !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
-          var colors = { celadon: '#1F7A66', sea: '#0F6E8C', copper: '#C46A3A', plum: '#7A4E78' }
+          var colors = { celadon: '#12B5A0', sea: '#3B82C4', copper: '#E08A4F', plum: '#8B6BB8' }
           document.documentElement.dataset.theme = dark ? 'dark' : 'light'
           document.documentElement.style.setProperty('--qa-primary', colors[raw.primary] || colors.celadon)
         } catch (error) {

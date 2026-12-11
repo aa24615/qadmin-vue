@@ -41,5 +41,9 @@ export const useSessionStore = defineStore('session', () => {
     ready.value = true
   }
 
-  return { current, ready, lastError, permissions, restore, login, logout, clear }
+  function apply(next: Session) {
+    current.value = next
+  }
+
+  return { current, ready, lastError, permissions, restore, login, logout, clear, apply }
 })

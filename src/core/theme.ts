@@ -1,10 +1,10 @@
 import type { GlobalThemeOverrides } from 'naive-ui'
 
 export const primaryPresets = [
-  { id: 'celadon', label: '青瓷', hex: '#1F7A66' },
-  { id: 'sea', label: '海青', hex: '#0F6E8C' },
-  { id: 'copper', label: '赤铜', hex: '#C46A3A' },
-  { id: 'plum', label: '梅紫', hex: '#7A4E78' },
+  { id: 'celadon', label: '清泉', hex: '#12B5A0' },
+  { id: 'sea', label: '晴空', hex: '#3B82C4' },
+  { id: 'copper', label: '暖杏', hex: '#E08A4F' },
+  { id: 'plum', label: '藤紫', hex: '#8B6BB8' },
 ] as const
 
 export type PrimaryId = (typeof primaryPresets)[number]['id']
@@ -29,9 +29,9 @@ function mix(from: string, to: string, weight: number) {
 }
 
 export function themeOverrides(hex: string, dark: boolean): GlobalThemeOverrides {
-  const paper = dark ? '#171E19' : '#FFFDF8'
-  const body = dark ? '#101410' : '#F3EFE6'
-  const text = dark ? '#E7E4DC' : '#1C1915'
+  const paper = dark ? '#17211E' : '#FFFFFF'
+  const body = dark ? '#0F1614' : '#F4F8F7'
+  const text = dark ? '#E7F3EF' : '#17302B'
   return {
     common: {
       primaryColor: hex,
@@ -44,11 +44,11 @@ export function themeOverrides(hex: string, dark: boolean): GlobalThemeOverrides
       popoverColor: paper,
       tableColor: paper,
       inputColor: dark ? '#121814' : '#FFFCF7',
-      borderColor: dark ? 'rgba(231,228,220,0.14)' : 'rgba(28,25,21,0.10)',
-      dividerColor: dark ? 'rgba(231,228,220,0.10)' : 'rgba(28,25,21,0.08)',
+      borderColor: dark ? 'rgba(231,243,239,0.12)' : 'rgba(23,72,62,0.10)',
+      dividerColor: dark ? 'rgba(231,243,239,0.08)' : 'rgba(23,72,62,0.08)',
       textColor1: text,
-      textColor2: dark ? '#C4BEB4' : '#5E584F',
-      textColor3: dark ? '#9A948A' : '#8A8176',
+      textColor2: dark ? '#C5D6D0' : '#4E655E',
+      textColor3: dark ? '#93A8A0' : '#7D948C',
       borderRadius: '10px',
       fontFamily: '"Instrument Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif',
     },

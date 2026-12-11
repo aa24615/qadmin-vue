@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '@/components/AppIcon.vue'
 import BrandMark from '@/components/BrandMark.vue'
 import { groupedModules, landingPath, visibleModules } from '@/core/modules'
+import { useMenuStore } from '@/stores/menu'
 import { usePreferenceStore } from '@/stores/preference'
 import { useSessionStore } from '@/stores/session'
 
@@ -14,7 +15,8 @@ const router = useRouter()
 const preference = usePreferenceStore()
 const session = useSessionStore()
 
-const groups = computed(() => groupedModules(visibleModules(session.permissions)))
+const menu = useMenuStore()
+const groups = computed(() => groupedModules(visibleModules(session.permissions, menu.hidden)))
 const mode = computed(() => (props.forceClassic ? 'classic' : preference.nav === 'top' ? 'classic' : preference.nav))
 const collapsed = computed(() => (props.forceClassic ? false : preference.collapsed))
 const activeGroup = computed(() => groups.value.find((group) => group.items.some((item) => item.path === route.path)) ?? groups.value[0])
