@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/logo-lockup.png" alt="QAdmin 后台管理" width="280">
+</p>
+
 # 开始使用
 
 ## 环境
@@ -25,10 +29,12 @@ npm run dev
 
 未设置 `VITE_API_BASE_URL` 时是演示模式。登录页列出三个账号，点一下会填入账号和密码：
 
+![登录页上的三个演示账号](images/login.png)
+
 | 账号 | 姓名 | 密码 | 页面 |
 | --- | --- | --- | --- |
 | `admin` | 沈知衡 | `qadmin123` | 全部，含用户和角色的新建、编辑、删除 |
-| `operator` | 周予安 | `qadmin123` | 用户管理和操作日志只读 |
+| `operator` | 周予安 | `qadmin123` | 可跟进客户并处理工单；产品、订单、文章等只读 |
 | `viewer` | 陈见山 | `qadmin123` | 运营概览、个人工作台、界面偏好 |
 
 登录成功后默认进入 `/overview`。如果地址栏带有 `redirect`，并且该地址以单个 `/` 开头，会回到那个地址。`//` 开头的地址会被忽略，避免跳到站外。

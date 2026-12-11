@@ -11,6 +11,13 @@
 | `roles:read` | 打开角色权限，读取角色列表 |
 | `roles:write` | 新建、编辑、删除角色 |
 | `audit:read` | 打开操作日志，并在运营概览看到最近动态 |
+| `customers:read` / `customers:write` | 查看或维护客户档案 |
+| `tickets:read` / `tickets:write` | 查看或处理服务工单 |
+| `notices:read` / `notices:write` | 查看或编写通知公告 |
+| `files:read` / `files:write` | 查看或登记文件信息 |
+| `departments:read` / `departments:write` | 查看或维护部门 |
+| `dicts:read` / `dicts:write` | 查看或维护数据字典 |
+| `settings:read` / `settings:write` | 查看或维护系统参数 |
 
 运营概览、个人工作台、界面偏好不绑定权限码，登录即可使用。
 
@@ -33,8 +40,8 @@
 | 角色 id | 名称 | 锁定 | 权限 |
 | --- | --- | --- | --- |
 | `admin` | 管理员 | 是 | `allPermissions`，也就是上面的全部码 |
-| `operator` | 运营 | 否 | `users:read`、`audit:read` |
-| `viewer` | 访客 | 否 | 空数组 |
+| `operator` | 运营 | 否 | 可跟进客户并处理工单；客户、联系人、产品、订单、文章、公告、文件、用户和日志只读 |
+| `viewer` | 访客 | 否 | 空数组。仍可使用概览、工作台、消息和界面偏好 |
 
 锁定角色不能改名、不能改权限、不能删除。内置管理员用户同样锁定，不能编辑或删除。
 

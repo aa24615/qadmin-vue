@@ -42,7 +42,7 @@ watch(() => route.path, () => {
       <div ref="scroller" class="qa-content">
         <router-view v-slot="{ Component }">
           <keep-alive :include="tabs.cached">
-            <component :is="Component" />
+            <component :is="Component" :key="String(route.name)" />
           </keep-alive>
         </router-view>
       </div>

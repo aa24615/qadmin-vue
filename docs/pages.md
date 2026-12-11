@@ -31,6 +31,17 @@ defineOptions({ name: 'reports' })
 | `/system/users` | `pages/system/UsersPage.vue` | `listUsers` / `saveUser` / `deleteUser` |
 | `/system/roles` | `pages/system/RolesPage.vue` | `listRoles` / `saveRole` / `deleteRole` |
 | `/system/audit` | `pages/system/AuditPage.vue` | `listActivity`，CSV 在浏览器里生成 |
+| `/inbox` | `pages/inbox/InboxPage.vue` | `listInbox`，标记已读 |
+| `/crm/customers` | `pages/crm/CustomersPage.vue` | 客户增删改 |
+| `/service/tickets` | `pages/service/TicketsPage.vue` | 工单增删改 |
+| `/content/notices` | `pages/content/NoticesPage.vue` | 公告增删改 |
+| `/files` | `pages/files/FilesPage.vue` | 只登记文件信息 |
+| `/org/departments` | `pages/org/DepartmentsPage.vue` | 部门增删改 |
+| `/system/dicts` | `pages/system/DictsPage.vue` | 字典项增删改 |
+| `/system/settings` | `pages/system/SettingsPage.vue` | 参数增删改 |
+| `/crm/contacts` 等 | `pages/common/RecordsPage.vue` | 联系人、跟进、合同、产品、订单、收款、文章、轮播、岗位、员工、定时任务。字段定义在 `src/core/resources.ts`，接口是 `/records/:resource` |
+| `/system/menus` | `pages/system/MenusPage.vue` | 只读，列出模块表 |
+| `/system/login-logs` | `pages/system/LoginLogsPage.vue` | 操作日志中的会话记录 |
 | `/account/preferences` | `pages/account/PreferencesPage.vue` | 只读写偏好 store |
 | `/403`、404 | `pages/exception/` | 无接口 |
 

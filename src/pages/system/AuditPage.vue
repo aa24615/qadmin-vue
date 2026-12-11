@@ -23,6 +23,10 @@ const filtered = computed(() => rows.value.filter((row) => {
   const matched = !query || `${row.actor} ${row.detail}`.toLowerCase().includes(query)
   return matched && (area.value === 'all' || row.area === area.value) && (result.value === 'all' || row.result === result.value)
 }))
+const areaOptions = computed(() => [
+  { label: '全部范围', value: 'all' },
+  ...Object.entries(activityAreas).map(([value, label]) => ({ label, value })),
+])
 const columns: DataTableColumns<Activity> = [
   { title: '时间', key: 'at', width: 170, render: (row) => formatDateTime(row.at) },
   { title: '操作者', key: 'actor', width: 120 },
@@ -52,7 +56,7 @@ onMounted(load)
 
 <template>
   <section class="qa-page">
-    <PageHeader title="操作日志" description="这里保留最近的登录、用户和角色变更。筛选只作用于当前列表。">
+    <PageHeader title="操作日志" description="这里保留最近的登录和业务变更。筛选只作用于当前列表。">
       <template #actions>
         <n-button @click="exportCsv">导出 CSV</n-button>
       </template>
@@ -60,7 +64,7 @@ onMounted(load)
     <article class="qa-card qa-card-pad">
       <div class="qa-filters">
         <n-input v-model:value="keyword" clearable placeholder="搜索操作者或内容" style="width: 220px;" />
-        <n-select v-model:value="area" style="width: 140px;" :options="[{ label: '全部范围', value: 'all' }, { label: '会话', value: 'session' }, { label: '用户', value: 'users' }, { label: '角色', value: 'roles' }]" />
+        <n-select v-model:value="area" style="width: 150px;" :options="areaOptions" />
         <n-select v-model:value="result" style="width: 140px;" :options="[{ label: '全部结果', value: 'all' }, { label: '成功', value: 'success' }, { label: '失败', value: 'failure' }]" />
       </div>
       <n-data-table :columns="columns" :data="filtered" :loading="loading" :row-key="(row: Activity) => row.id" :pagination="{ pageSize: 10 }" :size="preference.compact ? 'small' : 'medium'" :scroll-x="760" />

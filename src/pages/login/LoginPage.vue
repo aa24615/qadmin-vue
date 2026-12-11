@@ -18,8 +18,8 @@ const submitting = ref(false)
 const error = ref('')
 const demos = [
   { username: 'admin', name: '沈知衡', role: '管理员', access: '全部功能' },
-  { username: 'operator', name: '周予安', role: '运营', access: '用户与日志只读' },
-  { username: 'viewer', name: '陈见山', role: '访客', access: '概览与工作台' },
+  { username: 'operator', name: '周予安', role: '运营', access: '工单处理，客户与公告只读' },
+  { username: 'viewer', name: '陈见山', role: '访客', access: '概览、工作台和消息' },
 ]
 
 function fill(username: string) {

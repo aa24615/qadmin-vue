@@ -52,6 +52,20 @@ describe('demo api', () => {
     await expect(demo.login({ username: 'yanli', password: 'qadmin123' })).rejects.toMatchObject({ status: 401 })
   })
 
+  it('访客不能查看客户，管理员可以', async () => {
+    const visitor = api()
+    await visitor.login({ username: 'viewer', password: 'qadmin123' })
+    await expect(visitor.listCustomers()).rejects.toMatchObject({ status: 403 })
+    const admin = api()
+    await admin.login({ username: 'admin', password: 'qadmin123' })
+    const customers = await admin.listCustomers()
+    expect(customers.length).toBeGreaterThan(3)
+    const inbox = await admin.listInbox()
+    expect(inbox.every((item) => item.userId === 'u-admin')).toBe(true)
+    expect((await admin.listRecords('products')).length).toBeGreaterThan(2)
+    await expect(visitor.listRecords('contracts')).rejects.toMatchObject({ status: 403 })
+  })
+
   it('概览区间长度与请求一致', async () => {
     const demo = api()
     await demo.login({ username: 'viewer', password: 'qadmin123' })

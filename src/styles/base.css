@@ -42,11 +42,12 @@ body {
 }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
+.qa-page-head h1, .qa-section-title, .qa-stat strong, .qa-crumb b { font-weight: 600; }
 a { color: inherit; }
 
 .qa-page { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .qa-page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
-.qa-page-head h1 { margin: 0; font-size: 28px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 650; }
+.qa-page-head h1 { margin: 0; font-size: 28px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 600; }
 .qa-page-head p { margin: 6px 0 0; color: var(--qa-muted); }
 .qa-page-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .qa-card {

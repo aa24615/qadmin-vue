@@ -51,6 +51,7 @@ npm run build
 | 本地存储键 | `docs/state.md`、`docs/mock.md` |
 | 主题或导航 | `docs/theme.md`，以及 `index.html` 里的防闪烁脚本 |
 | 构建或部署 | `docs/deploy.md` |
+| 登录后主界面、登录页或导航的明显变化 | `docs/images/` 中对应截图，见 [界面](docs/screenshots.md) |
 
 文档使用简体中文，直接写当前行为。不要把未实现的能力写成已经可用。
 

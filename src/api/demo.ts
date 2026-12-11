@@ -1,14 +1,16 @@
-import { hasPermission, normalizePermissions, permissions, type Permission } from '@/core/permission'
+import { allPermissions, hasPermission, normalizePermissions, permissions, type Permission } from '@/core/permission'
 import { memoryStorage, readJson, type StoragePort } from '@/core/storage'
-import { demoDataKey, demoPassword, demoSessionKey, sampleDashboard, seedDatabase, type DemoDatabase } from './demo-data'
+import { catalogApi } from './catalog'
+import { recordsApi } from './records'
+import { demoDataKey, demoPassword, demoSessionKey, operatorPermissions, sampleDashboard, seedDatabase, type DemoDatabase } from './demo-data'
 import { ApiError, type Activity, type AdminApi, type Role, type RoleInput, type Session, type User, type UserInput } from './types'
 
 const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
 
-function isDatabase(value: unknown): value is DemoDatabase {
+function isCore(value: unknown): value is DemoDatabase {
   if (!value || typeof value !== 'object') return false
   const data = value as Partial<DemoDatabase>
-  return data.version === 1 && Array.isArray(data.users) && Array.isArray(data.roles) && Array.isArray(data.activities)
+  return (data.version === 1 || data.version === 2) && Array.isArray(data.users) && Array.isArray(data.roles) && Array.isArray(data.activities)
 }
 
 function roleOption(role: Role, assignable: boolean) {
@@ -20,9 +22,39 @@ export function createDemoApi(storage: StoragePort = memoryStorage(), clock: () 
 
   function readDatabase() {
     const saved = readJson(storage, demoDataKey)
-    if (isDatabase(saved)) return saved
-    const data = seedDatabase(clock())
-    persist(data)
+    const fresh = seedDatabase(clock())
+    if (!isCore(saved)) {
+      persist(fresh)
+      return fresh
+    }
+    const keys = ['customers', 'tickets', 'notices', 'departments', 'dicts', 'settings', 'files', 'inbox'] as const
+    let changed = saved.version !== 2 || !saved.bundles
+    const data: DemoDatabase = { ...fresh, version: 2, users: saved.users, roles: saved.roles, activities: saved.activities }
+    for (const key of keys) {
+      const value = saved[key]
+      if (Array.isArray(value)) data[key] = value as never
+      else changed = true
+    }
+    const freshBundles = fresh.bundles
+    const savedBundles = saved.bundles ?? {}
+    data.bundles = { ...freshBundles }
+    for (const key of Object.keys(freshBundles)) {
+      if (Array.isArray(savedBundles[key])) data.bundles[key] = savedBundles[key]
+      else changed = true
+    }
+    data.roles = data.roles.map((role) => {
+      if (role.id === 'admin' && role.locked && role.permissions.join() !== allPermissions.join()) {
+        changed = true
+        return { ...role, permissions: [...allPermissions], description: '可以管理全部业务和系统配置。' }
+      }
+      const nextOperator = normalizePermissions(operatorPermissions)
+      if (role.id === 'operator' && normalizePermissions(role.permissions).join() !== nextOperator.join()) {
+        changed = true
+        return { ...role, permissions: nextOperator, description: '可以跟进客户、处理工单，并查看产品、订单、文章、公告和文件。' }
+      }
+      return role
+    })
+    if (changed) persist(data)
     return data
   }
 
@@ -199,6 +231,8 @@ export function createDemoApi(storage: StoragePort = memoryStorage(), clock: () 
       authorize(data, permissions.auditRead)
       return data.activities
     },
+    ...catalogApi({ readDatabase, authorize, commit, touch: persist, newId, clock }),
+    ...recordsApi({ readDatabase, authorize, commit, newId }),
   }
 }
 

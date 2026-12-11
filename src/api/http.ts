@@ -1,4 +1,4 @@
-import { ApiError, type Activity, type AdminApi, type DashboardData, type Role, type RoleRow, type Session, type User, type UserDirectory } from './types'
+import { ApiError, type Activity, type AdminApi, type Customer, type DashboardData, type Department, type DictItem, type FileRecord, type InboxMessage, type Notice, type RecordRow, type Role, type RoleRow, type Session, type Setting, type Ticket, type User, type UserDirectory } from './types'
 
 function fallback(status: number) {
   if (status === 401) return '登录已失效，请重新登录。'
@@ -64,5 +64,32 @@ export function createHttpApi(baseUrl: string, fetcher: typeof fetch = fetch): A
     saveRole: (body, id) => request<Role>(id ? `/roles/${encodeURIComponent(id)}` : '/roles', id ? 'PUT' : 'POST', body),
     deleteRole: (id) => request<void>(`/roles/${encodeURIComponent(id)}`, 'DELETE'),
     listActivity: (signal) => request<Activity[]>('/activity', 'GET', undefined, signal),
+    listCustomers: (signal) => request<Customer[]>('/customers', 'GET', undefined, signal),
+    saveCustomer: (body, id) => request<Customer>(id ? `/customers/${encodeURIComponent(id)}` : '/customers', id ? 'PUT' : 'POST', body),
+    deleteCustomer: (id) => request<void>(`/customers/${encodeURIComponent(id)}`, 'DELETE'),
+    listTickets: (signal) => request<Ticket[]>('/tickets', 'GET', undefined, signal),
+    saveTicket: (body, id) => request<Ticket>(id ? `/tickets/${encodeURIComponent(id)}` : '/tickets', id ? 'PUT' : 'POST', body),
+    deleteTicket: (id) => request<void>(`/tickets/${encodeURIComponent(id)}`, 'DELETE'),
+    listNotices: (signal) => request<Notice[]>('/notices', 'GET', undefined, signal),
+    saveNotice: (body, id) => request<Notice>(id ? `/notices/${encodeURIComponent(id)}` : '/notices', id ? 'PUT' : 'POST', body),
+    deleteNotice: (id) => request<void>(`/notices/${encodeURIComponent(id)}`, 'DELETE'),
+    listDepartments: (signal) => request<Department[]>('/departments', 'GET', undefined, signal),
+    saveDepartment: (body, id) => request<Department>(id ? `/departments/${encodeURIComponent(id)}` : '/departments', id ? 'PUT' : 'POST', body),
+    deleteDepartment: (id) => request<void>(`/departments/${encodeURIComponent(id)}`, 'DELETE'),
+    listDicts: (signal) => request<DictItem[]>('/dicts', 'GET', undefined, signal),
+    saveDict: (body, id) => request<DictItem>(id ? `/dicts/${encodeURIComponent(id)}` : '/dicts', id ? 'PUT' : 'POST', body),
+    deleteDict: (id) => request<void>(`/dicts/${encodeURIComponent(id)}`, 'DELETE'),
+    listSettings: (signal) => request<Setting[]>('/settings', 'GET', undefined, signal),
+    saveSetting: (body, id) => request<Setting>(id ? `/settings/${encodeURIComponent(id)}` : '/settings', id ? 'PUT' : 'POST', body),
+    deleteSetting: (id) => request<void>(`/settings/${encodeURIComponent(id)}`, 'DELETE'),
+    listFiles: (signal) => request<FileRecord[]>('/files', 'GET', undefined, signal),
+    saveFile: (body, id) => request<FileRecord>(id ? `/files/${encodeURIComponent(id)}` : '/files', id ? 'PUT' : 'POST', body),
+    deleteFile: (id) => request<void>(`/files/${encodeURIComponent(id)}`, 'DELETE'),
+    listInbox: (signal) => request<InboxMessage[]>('/inbox', 'GET', undefined, signal),
+    markInbox: (id) => request<void>(`/inbox/${encodeURIComponent(id)}/read`, 'POST'),
+    markAllInbox: () => request<void>('/inbox/read-all', 'POST'),
+    listRecords: (resource, signal) => request<RecordRow[]>(`/records/${encodeURIComponent(resource)}`, 'GET', undefined, signal),
+    saveRecord: (resource, body, id) => request<RecordRow>(id ? `/records/${encodeURIComponent(resource)}/${encodeURIComponent(id)}` : `/records/${encodeURIComponent(resource)}`, id ? 'PUT' : 'POST', body),
+    deleteRecord: (resource, id) => request<void>(`/records/${encodeURIComponent(resource)}/${encodeURIComponent(id)}`, 'DELETE'),
   }
 }

@@ -42,6 +42,27 @@
 | `PUT` | `/roles/:id` | `RoleInput` | `Role` |
 | `DELETE` | `/roles/:id` | 无 | `204` |
 | `GET` | `/activity` | 无 | `Activity[]`，新的在前 |
+| `GET` / `POST` | `/customers` | 列表无请求体；新建为 `CustomerInput` | `Customer[]` 或 `Customer` |
+| `PUT` / `DELETE` | `/customers/:id` | 更新为 `CustomerInput` | `Customer` 或 `204` |
+| `GET` / `POST` | `/tickets` | 新建为 `TicketInput` | `Ticket[]` 或 `Ticket` |
+| `PUT` / `DELETE` | `/tickets/:id` | 更新为 `TicketInput` | `Ticket` 或 `204` |
+| `GET` / `POST` | `/notices` | 新建为 `NoticeInput` | `Notice[]` 或 `Notice` |
+| `PUT` / `DELETE` | `/notices/:id` | 更新为 `NoticeInput` | `Notice` 或 `204` |
+| `GET` / `POST` | `/departments` | 新建为 `DepartmentInput` | `Department[]` 或 `Department` |
+| `PUT` / `DELETE` | `/departments/:id` | 更新为 `DepartmentInput` | `Department` 或 `204` |
+| `GET` / `POST` | `/dicts` | 新建为 `DictItemInput` | `DictItem[]` 或 `DictItem` |
+| `PUT` / `DELETE` | `/dicts/:id` | 更新为 `DictItemInput` | `DictItem` 或 `204` |
+| `GET` / `POST` | `/settings` | 新建为 `SettingInput` | `Setting[]` 或 `Setting` |
+| `PUT` / `DELETE` | `/settings/:id` | 更新为 `SettingInput` | `Setting` 或 `204` |
+| `GET` / `POST` | `/files` | 新建为 `FileRecordInput` | `FileRecord[]` 或 `FileRecord` |
+| `PUT` / `DELETE` | `/files/:id` | 更新为 `FileRecordInput` | `FileRecord` 或 `204` |
+| `GET` | `/inbox` | 无 | 当前用户的 `InboxMessage[]` |
+| `POST` | `/inbox/:id/read` | 无 | `204` |
+| `POST` | `/inbox/read-all` | 无 | `204` |
+| `GET` / `POST` | `/records/:resource` | 新建为字段对象 | `RecordRow[]` 或 `RecordRow` |
+| `PUT` / `DELETE` | `/records/:resource/:id` | 更新为字段对象 | `RecordRow` 或 `204` |
+
+`:resource` 目前包括 `contacts`、`follows`、`contracts`、`products`、`orders`、`payments`、`articles`、`banners`、`positions`、`staff`、`jobs`。字段和选项以 `src/core/resources.ts` 为准。未知的 resource 返回 404。
 
 列表筛选和分页目前发生在页面上，请求不带查询条件。数据量变大时，应把关键字、状态和分页加到查询字符串上，并同时改演示实现和页面，而不是只改其中一边。
 
