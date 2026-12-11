@@ -60,13 +60,13 @@ proxy: {
 
 ## GitHub Pages 演示站
 
-推送到 GitHub 仓库的 `main` 后，工作流 [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) 会自动构建并发布到 GitHub Pages。演示站地址是：
+推送到 GitHub 仓库的 `main` 后，工作流 [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) 会自动构建并发布到 GitHub Pages。当前演示站地址是：
 
-`https://<用户名>.github.io/<仓库名>/`
+<https://aa24615.github.io/qadmin-vue/>
 
-构建时会把 `VITE_BASE` 设成 `/<仓库名>/`，路由使用这个前缀。工作流还会把 `index.html` 复制成 `404.html`，这样在 GitHub Pages 上刷新 `/system/users` 一类子路径时，仍能回到前端。
+换到别的 GitHub 账号或仓库名时，地址是 `https://<用户名>.github.io/<仓库名>/`。构建时会把 `VITE_BASE` 设成 `/<仓库名>/`，路由使用这个前缀。工作流还会把 `index.html` 复制成 `404.html`，这样在 GitHub Pages 上刷新 `/system/users` 一类子路径时，仍能回到前端。
 
-仓库需要打开 Pages，并且来源选 GitHub Actions。第一次推送工作流后，到仓库 Settings → Pages 确认来源是 GitHub Actions。部署完成后，Actions 里的「发布演示站」会给出页面地址。
+仓库的 Pages 来源需要是 GitHub Actions。部署完成后，Actions 里的「发布演示站」会给出页面地址。
 
 本地开发不要设置 `VITE_BASE`，仍然从网站根路径打开。
 
@@ -76,7 +76,7 @@ proxy: {
 
 ```bash
 git tag v0.1.0
-git push origin v0.1.0
+git push github v0.1.0
 ```
 
 演示站跟踪 `main`，不跟踪版本标签。标签只负责发版记录。

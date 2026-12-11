@@ -101,7 +101,7 @@ npm run dev
 
 开发服务在 <http://127.0.0.1:5173>。
 
-推送到 GitHub 仓库的 `main` 后，会自动构建并发布到 GitHub Pages。演示地址是 `https://<用户名>.github.io/<仓库名>/`。打上 `v*` 标签会另外创建 GitHub Release。步骤见 [部署说明](docs/deploy.md)。
+推送到 GitHub 仓库的 `main` 后，会自动构建并发布到 GitHub Pages。当前演示站是 <https://aa24615.github.io/qadmin-vue/>。打上 `v*` 标签会另外创建 GitHub Release。步骤见 [部署说明](docs/deploy.md)。
 
 | 命令 | 作用 |
 | --- | --- |
